@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+	rel="stylesheet"
+	integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+	crossorigin="anonymous">
+
+
+<script type="text/javascript">
+	function handleDelete() {
+		return console.log("hello");
+	}
+</script>
+
+</head>
+<body>
+	<h2>Employee Table</h2>
+	<div class="container">
+		<a href="/" class="btn btn-info">+ Add New Employee</a>
+
+
+		<table class="table table-hover table-bordered">
+			<thead>
+				<tr>
+					<td>S.no</td>
+					<td>Name</td>
+					<td>Department</td>
+					<td>Salary</td>
+					<td>Address</td>
+					<td>Action</td>
+				</tr>
+			</thead>
+			<tbody>
+				<tr th:each="emp, stat :${employees}">
+					<td th:text="${stat.count}"></td>
+					<td th:text="${emp.name}"></td>
+					<td th:text="${emp.dept}"></td>
+					<td th:text="${emp.salary}"></td>
+					<td th:text="${emp.address}"></td>
+					<td><a class="btn btn-danger"
+						th:href="@{/delete(id=${emp.id})}"
+						onclick="return confirm('Are you sure you want to delete?')">
+							Delete </a> 
+							<a href="/" class="btn btn-info">Edit</a></td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+</body>
+</html>
